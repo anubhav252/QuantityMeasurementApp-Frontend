@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantity Measurement</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Style.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toastContainer"></div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon">Q</div>
+                <span>QuantiMeasure</span>
+            </div>
+            <div class="user-section" id="userSection">
+                <div id="userInfo" class="user-badge hidden"></div>
+                <button class="btn btn-ghost" id="logoutBtn" onclick="logout()" style="display:none">Logout</button>
+                <button class="btn btn-primary" onclick="openAuth()">Login</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- CATEGORY SECTION -->
+        <section class="section">
+            <p class="section-label">Select Category</p>
+            <div class="card-grid" id="categoryCards"></div>
+        </section>
+
+        <!-- ACTION SECTION -->
+        <section class="section">
+            <p class="section-label">Choose Action</p>
+            <div class="action-grid" id="actionCards">
+                <div class="action-card" onclick="setAction('compare', this)" data-action="compare">
+                    <div class="action-icon">⚖️</div>
+                    <div class="action-label">Compare</div>
+                    <div class="action-sub">Check equality</div>
+                </div>
+                <div class="action-card" onclick="setAction('convert', this)" data-action="convert">
+                    <div class="action-icon">🔄</div>
+                    <div class="action-label">Convert</div>
+                    <div class="action-sub">Change units</div>
+                </div>
+                <div class="action-card" onclick="setAction('arithmetic', this)" data-action="arithmetic">
+                    <div class="action-icon">🧮</div>
+                    <div class="action-label">Arithmetic</div>
+                    <div class="action-sub">Add, subtract, divide</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INPUT SECTION -->
+        <section class="section" id="inputSection">
+            <p class="section-label">Enter Values</p>
+            <div class="input-panel" id="inputArea"></div>
+        </section>
+
+        <!-- RESULT -->
+        <div id="resultCard" class="result-card hidden">
+            <div class="result-inner">
+                <div class="result-icon" id="resultIcon">✓</div>
+                <div class="result-body">
+                    <p class="result-title" id="resultTitle"></p>
+                    <p class="result-value" id="resultDetails"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- HISTORY TRIGGER -->
+        <div class="history-trigger" onclick="openHistory()">
+            <span>📊</span> View History
+        </div>
+
+    </main>
+
+    <!-- HISTORY MODAL -->
+    <div id="historyModal" class="modal">
+        <div class="modal-overlay" onclick="closeHistory()"></div>
+        <div class="modal-content modal-wide">
+            <div class="modal-header">
+                <h2>Operation History</h2>
+                <div style="display:flex;gap:8px">
+                    <button class="btn btn-danger-ghost" onclick="clearHistory()">Clear All</button>
+                    <button class="btn btn-ghost icon-btn" onclick="closeHistory()">✕</button>
+                </div>
+            </div>
+            <div id="historyList" class="history-list"></div>
+        </div>
+    </div>
+
+    <!-- AUTH MODAL -->
+    <div id="authModal" class="modal">
+        <div class="modal-overlay" onclick="closeAuth()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="authTitle">Login</h2>
+                <button class="btn btn-ghost icon-btn" onclick="closeAuth()">✕</button>
+            </div>
+            <p class="modal-sub">Access history &amp; save your work</p>
+
+            <div class="tab-row">
+                <button class="tab active" onclick="switchTab('login', this)">Login</button>
+                <button class="tab" onclick="switchTab('register', this)">Register</button>
+            </div>
+
+            <div class="field-group">
+                <label>Username</label>
+                <input id="username" type="text" placeholder="Enter username" autocomplete="username">
+            </div>
+            <div class="field-group">
+                <label>Password</label>
+                <input id="password" type="password" placeholder="Enter password" autocomplete="current-password">
+            </div>
+
+            <button id="authSubmitBtn" class="btn btn-primary btn-full" onclick="submitAuth()">Login</button>
+
+            <div class="auth-divider"><span>or</span></div>
+
+            <div style="display:flex; justify-content:center;">
+                <div id="g_id_signin"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="g_id_onload"
+         data-client_id="743654690095-ic44m7ajtblkk4h2nd23qvlthmn1k5ri.apps.googleusercontent.com"
+         data-callback="handleGoogleCredential"
+         data-auto_prompt="false">
+    </div>
+
+    <script src="App.js"></script>
+</body>
+</html>
